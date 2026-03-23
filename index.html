@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站主页</title>
+    <script src="tailwind.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .font-tech {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #facc15;
+        }
+        
+        /* 黄色主题色 */
+        .text-yellow-theme {
+            color: #facc15;
+        }
+        .bg-yellow-theme {
+            background-color: #facc15;
+        }
+        .border-yellow-theme {
+            border-color: #facc15;
+        }
+        
+        /* 科技感背景网格 */
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(250, 204, 21, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(250, 204, 21, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* 扫描线效果 */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #facc15, transparent);
+            animation: scan 3s linear infinite;
+            opacity: 0.5;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+        
+        /* 文字故障效果 */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff0000;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ff00;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(30px, 9999px, 10px, 0); }
+            20% { clip: rect(80px, 9999px, 90px, 0); }
+            40% { clip: rect(10px, 9999px, 50px, 0); }
+            60% { clip: rect(60px, 9999px, 20px, 0); }
+            80% { clip: rect(40px, 9999px, 70px, 0); }
+            100% { clip: rect(90px, 9999px, 30px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(60px, 9999px, 30px, 0); }
+            20% { clip: rect(10px, 9999px, 80px, 0); }
+            40% { clip: rect(90px, 9999px, 20px, 0); }
+            60% { clip: rect(30px, 9999px, 60px, 0); }
+            80% { clip: rect(70px, 9999px, 40px, 0); }
+            100% { clip: rect(20px, 9999px, 90px, 0); }
+        }
+        
+        /* 角色卡片悬停效果 */
+        .character-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .character-card:hover::before {
+            left: 100%;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(250, 204, 21, 0.2);
+        }
+        
+        /* 导航栏毛玻璃效果 */
+        .nav-glass {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.1);
+        }
+        
+        /* 按钮科技风格 */
+        .btn-tech {
+            position: relative;
+            background: transparent;
+            border: 1px solid #facc15;
+            color: #facc15;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .btn-tech::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #facc15;
+            transition: left 0.3s;
+            z-index: -1;
+        }
+        
+        .btn-tech:hover::before {
+            left: 0;
+        }
+        
+        .btn-tech:hover {
+            color: #000;
+        }
+        
+        /* 图片视差容器 */
+        .parallax-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .parallax-img {
+            transition: transform 0.5s ease-out;
+        }
+        
+        /* 装饰性几何图形 */
+        .deco-box {
+            position: absolute;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+        }
+        
+        .deco-box::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #facc15;
+        }
+        
+        /* 加载动画 */
+        .loader {
+            border: 2px solid rgba(250, 204, 21, 0.1);
+            border-top-color: #facc15;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 新闻卡片 */
+        .news-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        
+        .news-card:hover {
+            border-color: #facc15;
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.1) 0%, rgba(250, 204, 21, 0.02) 100%);
+        }
+        
+        /* 分页指示器 */
+        .pagination-dot {
+            width: 40px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .pagination-dot.active {
+            background: #facc15;
+            width: 60px;
+        }
+        
+        /* 文字描边 */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(250, 204, 21, 0.3);
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="tech-grid">
+
+    <!-- 扫描线效果 -->
+    <div class="scan-line"></div>
+
+    <!-- 导航栏 -->
+    <nav class="nav-glass fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-4">
+                <div class="text-2xl font-black tracking-tighter">
+                    <span class="text-white">网站主页</span>
+                    <span class="text-yellow-theme text-sm ml-2 font-tech">Homepage</span>
+                </div>
+            </div>
+            
+            <!-- 导航链接 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-sm hover:text-yellow-theme transition-colors tracking-widest">首页</a>
+                <a href="#characters" class="text-sm hover:text-yellow-theme transition-colors tracking-widest">项目列表</a>
+                
+                <a href="#news" class="text-sm hover:text-yellow-theme transition-colors tracking-widest">资讯</a>
+                <a href="#media" class="text-sm hover:text-yellow-theme transition-colors tracking-widest">媒体</a>
+            </div>
+            
+            <!-- 右侧按钮 -->
+            <div class="flex items-center space-x-4">
+                <button class="btn-tech px-6 py-2 text-sm font-bold tracking-wider">
+                    了解网站运作方式
+                </button>
+                <div class="w-8 h-8 border border-yellow-theme flex items-center justify-center cursor-pointer hover:bg-yellow-theme hover:text-black transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- 背景装饰 -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-64 h-64 border border-yellow-theme opacity-20 rotate-45"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 border border-yellow-theme opacity-10 rotate-12"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-yellow-theme opacity-5 rounded-full"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- 左侧内容 -->
+            <div class="space-y-8">
+                <div class="space-y-2">
+                    <p class="text-yellow-theme font-tech tracking-[0.3em] text-sm">Index_page</p>
+                    <h1 class="text-6xl md:text-8xl font-black leading-none glitch-text" data-text="欢迎来到网站主页！">
+                        欢迎来到网站主页！
+                    </h1>
+                    <div class="h-1 w-32 bg-yellow-theme mt-4"></div>
+                </div>
+                
+                <p class="text-gray-400 text-lg leading-relaxed max-w-lg">
+                    你可以在此快速转到其他核心功能。
+                </p>
+                
+                <div class="flex items-center space-x-6">
+                    <button class="btn-tech px-8 py-4 text-lg font-bold flex items-center space-x-2 group"onclick="window.location.href='/pages/updateinfo.html'" type="button">
+                        <span>了解更新内容</span>
+                        <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <div class="text-sm text-gray-500">
+                        <span class="block text-yellow-theme font-tech text-2xl">服务器已更新至Unbuntu24.04LTS</span>
+                        <span>03.06最新升级</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧视觉 -->
+            <div class="relative">
+                <div class="relative w-full aspect-[4/5] bg-gradient-to-b from-gray-900 to-black border border-yellow-theme/30 overflow-hidden group">
+                    <img src="1.png" 
+                         alt="picture missing!please contact the site manager" 
+                         class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    
+                    <!-- 装饰角标 -->
+                    <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-yellow-theme"></div>
+                    <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-yellow-theme"></div>
+                    <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-yellow-theme"></div>
+                    <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-yellow-theme"></div>
+                </div>
+                
+                <!-- 浮动信息卡 -->
+                <div class="absolute -bottom-6 -left-6 bg-black/90 border border-yellow-theme/50 p-6 backdrop-blur-xl max-w-xs">
+                    <p class="text-yellow-theme font-tech text-xs mb-2">提示：请尽量关注更新通知，以防错过重要消息。</p>
+                    <p class="text-sm text-gray-300">此次更新为每周常规维护更新。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 滚动提示 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 animate-bounce">
+            <span class="text-xs text-gray-500 tracking-widest">SCROLL</span>
+            <div class="w-px h-12 bg-gradient-to-b from-yellow-theme to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- 角色展示 Section -->
+    <section id="characters" class="py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="flex items-end justify-between mb-16">
+                <div>
+                    <p class="text-yellow-theme font-tech tracking-widest mb-2">Projects:</p>
+                    <h2 class="text-5xl font-black">目前运行中的项目列表：</h2>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-yellow-theme font-tech text-4xl">01</span>
+                    <span class="text-gray-600">/ 26</span>
+                </div>
+            </div>
+            
+            <!-- 角色轮播 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 左侧角色列表 -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="character-card bg-gradient-to-r from-yellow-theme/10 to-transparent border-l-4 border-yellow-theme p-6 cursor-pointer" onclick="changeCharacter(0)">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">音乐网站：</h3>
+                                <p class="text-sm text-gray-400">Shark music</p>
+                            </div>
+                            <span class="text-yellow-theme font-tech">01</span>
+                        </div>
+                    </div>
+                    
+                    <div class="character-card border-l-4 border-transparent hover:border-yellow-theme/50 p-6 cursor-pointer transition-all hover:bg-white/5" onclick="changeCharacter(1)">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold mb-1 text-gray-400">MC服务器</h3>
+                                <p class="text-sm text-gray-600">服务器</p>
+                            </div>
+                            <span class="text-gray-600 font-tech">02</span>
+                        </div>
+                    </div>
+                    
+                    <div class="character-card border-l-4 border-transparent hover:border-yellow-theme/50 p-6 cursor-pointer transition-all hover:bg-white/5" onclick="changeCharacter(2)">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold mb-1 text-gray-400">网站页面</h3>
+                                <p class="text-sm text-gray-600">网络服务</p>
+                            </div>
+                            <span class="text-gray-600 font-tech">03</span>
+                        </div>
+                    </div>
+                    
+                    <div class="character-card border-l-4 border-transparent hover:border-yellow-theme/50 p-6 cursor-pointer transition-all hover:bg-white/5" onclick="changeCharacter(3)">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold mb-1 text-gray-400">假Moodle云盘</h3>
+                                <p class="text-sm text-gray-600">云存储</p>
+                            </div>
+                            <span class="text-gray-600 font-tech">04</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧角色详情 -->
+                <div class="lg:col-span-8 relative">
+                    <div id="character-display" class="relative h-[600px] border border-yellow-theme/30 bg-gradient-to-br from-gray-900 to-black overflow-hidden">
+                        <img id="char-img" src="music.png" 
+                             class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" alt="Character">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent"></div>
+                        
+                        <div class="absolute bottom-0 left-0 p-12 max-w-2xl">
+                            <div class="mb-4">
+                                <span class="inline-block px-3 py-1 border border-yellow-theme text-yellow-theme text-xs tracking-widest mb-4">Project</span>
+                            </div>
+                            <h3 id="char-name" class="text-4xl font-bold mb-4">Shark Music</h3>
+                            <p id="char-desc" class="text-gray-300 leading-relaxed mb-6">
+                                游戏音乐板块重大更新！添加了大量音乐。<br><br>
+                                更为优化的BGP线路，访问快速，播放流畅。
+                                全新设计的界面，令人耳目一新
+                            </p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center"><span class="w-2 h-2 bg-yellow-theme rounded-full mr-2"></span>Entertainment</span>
+                                <span class="flex items-center"><span class="w-2 h-2 bg-yellow-theme rounded-full mr-2"></span>国内线路</span>
+                                <span class="flex items-center"><span class="w-2 h-2 bg-yellow-theme rounded-full mr-2"></span>CDN加速</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 装饰元素 -->
+                        <div class="absolute top-8 right-8 text-right">
+                            <div class="text-6xl font-tech text-yellow-theme/20 font-bold">01</div>
+                            <div class="text-sm text-gray-600 mt-2">PROJECT NO.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 分页 -->
+            <div class="flex items-center justify-center space-x-4 mt-12">
+                <button class="pagination-dot active"></button>
+                <button class="pagination-dot"></button>
+                <button class="pagination-dot"></button>
+                <button class="pagination-dot"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 世界观 Section -->
+    <section id="world" class="py-32 relative bg-black">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 50% 50%, #facc15 1px, transparent 1px); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <p class="text-yellow-theme font-tech tracking-widest mb-4">WORLD VIEW</p>
+                <h2 class="text-5xl font-black mb-6">了解优势</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    深入群山巍峨、水体交错的塔卫二，消除侵蚀，解除锚点威胁，建设并发展各个地区，带领终末地工业开拓塔卫二。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden border border-white/10 hover:border-yellow-theme transition-all duration-500">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://web.hycdn.cn/upload/image/20251031/7d16ee6aa71b69eab33eee3c08b79a65.png" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="World 1">
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-gray-900 to-black">
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-yellow-theme transition-colors">全球CDN</h3>
+                        <p class="text-sm text-gray-400">借助cloudflare对全球访问进行加速</p>
+                    </div>
+                    <div class="absolute top-4 right-4 w-8 h-8 border border-yellow-theme flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-yellow-theme font-tech text-xs">01</span>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden border border-white/10 hover:border-yellow-theme transition-all duration-500">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://web.hycdn.cn/upload/image/20251030/73b6f7f20e644244cb0b9aa6a039ead0.jpg" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="World 2">
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-gray-900 to-black">
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-yellow-theme transition-colors">优化网络</h3>
+                        <p class="text-sm text-gray-400">服务器使用优化过的网络，更稳定。</p>
+                    </div>
+                    <div class="absolute top-4 right-4 w-8 h-8 border border-yellow-theme flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-yellow-theme font-tech text-xs">02</span>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden border border-white/10 hover:border-yellow-theme transition-all duration-500">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://endfield.gg/wp-content/uploads/sites/38/2024/03/Arknights-Endfield-Key-Art.jpg" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="World 3">
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-gray-900 to-black">
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-yellow-theme transition-colors">稳定可靠</h3>
+                        <p class="text-sm text-gray-400">我们时常为服务器进行维护，并安装最新安全更新。</p>
+                    </div>
+                    <div class="absolute top-4 right-4 w-8 h-8 border border-yellow-theme flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-yellow-theme font-tech text-xs">03</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻资讯 Section -->
+    <section id="news" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-end justify-between mb-16">
+                <div>
+                    <p class="text-yellow-theme font-tech tracking-widest mb-2">NEWS</p>
+                    <h2 class="text-5xl font-black">最新资讯</h2>
+                </div>
+                <a href="notice.html" class="text-sm text-gray-400 hover:text-yellow-theme transition-colors flex items-center space-x-2">
+                    <span>查看全部</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 主要新闻 -->
+                <div class="news-card group cursor-pointer overflow-hidden"onclick="window.location.href='/news/updateinfo.html'" type="button">
+                    <div class="aspect-video overflow-hidden relative">
+                        <img src="epyc.jpg" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" alt="News Main">
+                        <div class="absolute top-4 left-4 bg-yellow-theme text-black px-3 py-1 text-xs font-bold">最新</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center space-x-4 mb-4 text-sm text-gray-500">
+                            <span class="text-yellow-theme">公告</span>
+                            <span>2026.03.01</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 group-hover:text-yellow-theme transition-colors">服务器更新公告</h3>
+                        <p class="text-gray-400 line-clamp-2">我们进行了一些优化，具体请点击查看</p>
+                    </div>
+                </div>
+                
+                <!-- 次要新闻列表 -->
+                <div class="space-y-6">
+                    <div class="news-card group cursor-pointer p-6 flex space-x-6"onclick="window.location.href='/news/new1.html'" type="button">
+                        <div class="w-32 h-24 flex-shrink-0 overflow-hidden">
+                            <img src="https://web.hycdn.cn/upload/image/20260223/xxx.jpg" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform" alt="News 2">
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-4 mb-2 text-xs text-gray-500">
+                                <span class="text-yellow-theme">公告</span>
+                                <span>2026.02.23</span>
+                            </div>
+                            <h4 class="font-bold group-hover:text-yellow-theme transition-colors">网站改版说明</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card group cursor-pointer p-6 flex space-x-6"onclick="window.location.href='/news/new2.html'" type="button">
+                        <div class="w-32 h-24 flex-shrink-0 overflow-hidden">
+                            <img src="https://web.hycdn.cn/upload/image/20260302/xxx.jpg" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform" alt="News 3">
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-4 mb-2 text-xs text-gray-500">
+                                <span class="text-yellow-theme">新闻</span>
+                                <span>2026.03.02</span>
+                            </div>
+                            <h4 class="font-bold group-hover:text-yellow-theme transition-colors">服务器网络升级</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card group cursor-pointer p-6 flex space-x-6">
+                        <div class="w-32 h-24 flex-shrink-0 overflow-hidden">
+                            <img src="https://web.hycdn.cn/upload/image/20260117/xxx.jpg" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform" alt="News 4">
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-4 mb-2 text-xs text-gray-500">
+                                <span class="text-yellow-theme">活动</span>
+                                <span>2026.01.17</span>
+                            </div>
+                            <h4 class="font-bold group-hover:text-yellow-theme transition-colors">了解目前进行中的活动</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2">
+                    <div class="text-3xl font-black mb-6">
+                        <span class="text-white">主页</span>
+                        <span class="text-yellow-theme text-lg ml-2 font-tech">INDEX</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-md mb-6">
+                        欢迎在下方点击前往各个项目的主页
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-yellow-theme hover:text-yellow-theme transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-yellow-theme hover:text-yellow-theme transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">项目列表</h4>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-yellow-theme transition-colors">Shark Music</a></li>
+                        <li><a href="#" class="hover:text-yellow-theme transition-colors">MC服务器</a></li>
+                        <li><a href="#" class="hover:text-yellow-theme transition-colors">云盘</a></li>
+                        <li><a href="#" class="hover:text-yellow-theme transition-colors">网站状态检测</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">支持</h4>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        
+                        <li><a href="#" class="hover:text-yellow-theme transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2026 shc. All rights reserved.</p>
+                <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 角色数据
+        const characters = [
+            {
+                name: "Shark Music",
+                title: "优化的播放体验",
+                desc: `"游戏音乐板块重大更新！添加了大量音乐。<br><br>
+                                更为优化的BGP线路，访问快速，播放流畅。
+                                全新设计的界面，令人耳目一新`,
+                img: "music.png",
+                code: "01"
+            },
+            {
+                name: "MC服务器", 
+                title: "优化的服务器体验",
+                desc: `"基于原版服务器进行优化重构"<br><br>自由探索《我的世界》吧！`,
+                img: "mc.jpg",
+                code: "02"
+            },
+            {
+                name: "网站页面",
+                title: "全球边缘节点加速",
+                desc: `"利用cloudflare加速"<br><br>优选ip加速国内访问`,
+                img: "cloudflare.png",
+                code: "03"
+            },
+            {
+                name: "假Moodle云盘",
+                title: "云存储/公有云",
+                desc: `通过我们经由CDN加速的云盘，你可以快速上传、下载、备份、预览你的文件<br><br>高速硬件加持，提升使用体验`,
+                img: "pan.png",
+                code: "04"
+            }
+        ];
+
+        let currentChar = 0;
+
+        function changeCharacter(index) {
+            currentChar = index;
+            const char = characters[index];
+            
+            // 更新图片
+            const img = document.getElementById('char-img');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = char.img;
+                img.style.opacity = '1';
+            }, 300);
+            
+            // 更新文字
+            document.getElementById('char-name').innerHTML = char.name;
+            document.getElementById('char-desc').innerHTML = char.desc;
+            
+            // 更新列表样式
+            const cards = document.querySelectorAll('.character-card');
+            cards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.remove('border-transparent');
+                    card.classList.add('border-yellow-theme', 'from-yellow-theme/10', 'to-transparent');
+                    card.querySelector('h3').classList.remove('text-gray-400');
+                    card.querySelector('h3').classList.add('text-white');
+                    card.querySelector('span').classList.remove('text-gray-600');
+                    card.querySelector('span').classList.add('text-yellow-theme');
+                } else {
+                    card.classList.add('border-transparent');
+                    card.classList.remove('border-yellow-theme', 'from-yellow-theme/10', 'to-transparent');
+                    card.querySelector('h3').classList.add('text-gray-400');
+                    card.querySelector('h3').classList.remove('text-white');
+                    card.querySelector('span').classList.add('text-gray-600');
+                    card.querySelector('span').classList.remove('text-yellow-theme');
+                }
+            });
+        }
+
+        // 滚动视差效果
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-img');
+            parallaxElements.forEach(el => {
+                const speed = 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg', 'shadow-yellow-theme/5');
+            } else {
+                nav.classList.remove('shadow-lg', 'shadow-yellow-theme/5');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 鼠标跟随效果（Hero区域）
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('#home');
+            if (!hero) return;
+            
+            const rect = hero.getBoundingClientRect();
+            if (e.clientY > rect.bottom) return;
+            
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            const decorElements = hero.querySelectorAll('.absolute');
+            decorElements.forEach((el, index) => {
+                if (el.classList.contains('border-yellow-theme')) {
+                    const speed = (index + 1) * 0.5;
+                    el.style.transform = `translate(${x * speed}px, ${y * speed}px) rotate(${45 + index * 12}deg)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
